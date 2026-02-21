@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hold Up List</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    padding: 20px;
+  }
+
+  .card {
+    max-width: 360px;
+    margin: auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  .title {
+    text-align: center;
+    font-weight: bold;
+  }
+
+  .line {
+    text-align: center;
+    margin: 6px 0;
+  }
+
+  .date-item {
+    border-bottom: 1px solid #ddd;
+  }
+
+  .date-item:last-child {
+    border-bottom: none;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  input[type="checkbox"] {
+    transform: scale(1.2);
+    margin-right: 10px;
+  }
+
+  .checked {
+    text-decoration: line-through;
+    color: gray;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="title">2082-Falgun 9 Saturday</div>
+  <div class="line">___________________________</div>
+  <div class="title">Hold up to 2082 Falgun 25</div>
+  <div class="line">___________________________</div>
+
+  <div class="date-item">
+    <label><input type="checkbox" id="d10"> Falgun 10</label>
+  </div>
+  <div class="date-item">
+    <label><input type="checkbox" id="d11"> Falgun 11</label>
+  </div>
+  <div class="date-item">
+    <label><input type="checkbox" id="d12"> Falgun 12</label>
+  </div>
+  <div class="date-item">
+    <label><input type="checkbox" id="d13"> Falgun 13</label>
+  </div>
+  <div class="date-item">
+    <label><input type="checkbox" id="d14"> Falgun 14</label>
+  </div>
+  <div class="date-item">
+    <label><input type="checkbox" id="d15"> Falgun 15</label>
+  </div>
+  <div class="date-item">
+    <label><input type="checkbox" id="d16"> Falgun 16</label>
+  </div>
+  <div class="date-item">
+    <label><input type="checkbox" id="d18"> Falgun 18</label>
+  </div>
+  <div class="date-item">
+    <label><input type="checkbox" id="d19"> Falgun 19</label>
+  </div>
+  <div class="date-item">
+    <label><input type="checkbox" id="d20"> Falgun 20</label>
+  </div>
+  <div class="date-item">
+    <label><input type="checkbox" id="d21"> Falgun 21</label>
+  </div>
+  <div class="date-item">
+    <label><input type="checkbox" id="d22"> Falgun 22</label>
+  </div>
+  <div class="date-item">
+    <label><input type="checkbox" id="d23"> Falgun 23</label>
+  </div>
+  <div class="date-item">
+    <label><input type="checkbox" id="d24"> Falgun 24</label>
+  </div>
+  <div class="date-item">
+    <label><input type="checkbox" id="d25"> Falgun 25</label>
+  </div>
+</div>
+
+<script>
+const checkboxes = document.querySelectorAll("input[type='checkbox']");
+
+// Load saved state
+checkboxes.forEach(box => {
+  if (localStorage.getItem(box.id) === "checked") {
+    box.checked = true;
+    box.disabled = true;
+    box.parentElement.classList.add("checked");
+  }
+
+  box.addEventListener("change", function () {
+    if (this.checked) {
+      localStorage.setItem(this.id, "checked");
+      this.disabled = true;
+      this.parentElement.classList.add("checked");
+    }
+  });
+});
+</script>
+
+</body>
+  </html>
